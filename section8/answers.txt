@@ -1,0 +1,50 @@
+Section 8: Docker + Deployment Basics
+
+1. Environment Variables
+
+Environment variables are values stored outside the code.
+They help us change settings without editing the Python file.
+
+Examples:
+- APP_ENV=production
+- APP_PORT=8000
+
+In this project:
+- APP_ENV tells whether the app is in development or production mode
+- APP_PORT tells which port the app should run on
+
+Why they are useful:
+- keep code flexible
+- make deployment easier
+- avoid hardcoding values
+
+
+2. Virtual Environment vs Docker
+
+Virtual Environment:
+- used to manage Python packages
+- works only for Python dependencies
+- runs directly on your computer
+- does not package the operating system
+
+Docker:
+- packages the application with its dependencies
+- includes the runtime environment
+- works the same on different systems
+- useful for deployment and sharing
+
+Simple difference:
+- virtual environment solves package management
+- Docker solves full application deployment
+
+
+3. Run Container Locally
+
+Build image:
+docker build -t student-api .
+
+Run container:
+docker run -d -p 8000:8000 --name student-api-container student-api
+
+Open in browser:
+http://127.0.0.1:8000
